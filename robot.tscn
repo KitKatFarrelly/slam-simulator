@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b5im3ic2wdyme"]
+
+[ext_resource type="Script" uid="uid://dnkr3y8q35vfn" path="res://robot.gd" id="1_dfm56"]
+[ext_resource type="PackedScene" uid="uid://dgjvjuud33hw5" path="res://Car 03/Car3.blend" id="2_yhfw1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ru5oq"]
+size = Vector3(0.55, 0.5, 1.4)
+
+[node name="Robot" type="CharacterBody3D" unique_id=556706267]
+script = ExtResource("1_dfm56")
+
+[node name="Mesh" type="Node3D" parent="." unique_id=1568031267]
+
+[node name="Car32" parent="Mesh" unique_id=728182683 instance=ExtResource("2_yhfw1")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1189893101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2849517, 0)
+shape = SubResource("BoxShape3D_ru5oq")
