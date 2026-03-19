@@ -10,6 +10,7 @@ size = Vector3(0.55, 0.5, 1.4)
 script = ExtResource("1_dfm56")
 
 [node name="Mesh" type="Node3D" parent="." unique_id=1568031267]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="Car32" parent="Mesh" unique_id=728182683 instance=ExtResource("2_yhfw1")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
