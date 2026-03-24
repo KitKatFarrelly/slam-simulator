@@ -9,9 +9,9 @@ func _physics_process(delta):
 
 	# Get the input direction and handle the movement/deceleration.
 	var _zoom_val = 0
-	if Input.is_action_pressed("move_forward"):
+	if Input.is_action_pressed("move_up"):
 		_zoom_val = 1
-	if Input.is_action_pressed("move_backward"):
+	if Input.is_action_pressed("move_down"):
 		_zoom_val = -1
 	if Input.is_action_just_pressed("toggle_camera_lock"):
 		is_mouse_captured = !is_mouse_captured
@@ -20,8 +20,8 @@ func _physics_process(delta):
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir = Input.get_vector("move_left", "move_right", "move_down", "move_up")
-	var direction = (transform.basis * Vector3(input_dir.x, input_dir.y, _zoom_val)).normalized()
+	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var direction = (transform.basis * Vector3(input_dir.x, _zoom_val, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.y = direction.y * SPEED
@@ -47,6 +47,7 @@ var _mouse_rotation : Vector3
 var _rotation_input : float
 var _tilt_input : float
 var _player_rotation : Vector3
+var _camera_rotation : Vector3
 
 
 func _unhandled_input(event):
@@ -57,6 +58,7 @@ func _unhandled_input(event):
 
 @export var TILT_LOWER_LIMIT := deg_to_rad(-90.0)
 @export var TILT_UPPER_LIMIT := deg_to_rad(90.0)
+@export var CAMERA_CONTROLLER : Camera3D
 @export var MOUSE_SENSITIVITY : float = 0.5 
 
 func _update_camera(delta):
@@ -65,7 +67,11 @@ func _update_camera(delta):
 	_mouse_rotation.x = clamp(_mouse_rotation.x, TILT_LOWER_LIMIT, TILT_UPPER_LIMIT)
 	_mouse_rotation.y += _rotation_input * delta
 	
-	_player_rotation = Vector3(_mouse_rotation.x,_mouse_rotation.y,0.0)
+	_player_rotation = Vector3(0.0,_mouse_rotation.y,0.0)
+	_camera_rotation = Vector3(_mouse_rotation.x,0.0,0.0)
+	
+	CAMERA_CONTROLLER.transform.basis = Basis.from_euler(_camera_rotation)
+	CAMERA_CONTROLLER.rotation.z = 0.0
 	
 	global_transform.basis = Basis.from_euler(_player_rotation + default_orientation.get_euler())
 	
