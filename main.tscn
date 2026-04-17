@@ -3,9 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://clh8uqbyftchi" path="res://SBS - Tiny Texture Pack - 128x128/128x128/Wood/Wood_25-128x128.png" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b5im3ic2wdyme" path="res://robot.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://c632wyybfriot" path="res://camera_pivot.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://w8mbfaei8krf" path="res://tof_data_hud.tscn" id="4_1bvp3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
-size = Vector3(60, 2, 60)
+size = Vector3(160, 2, 160)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
 albedo_texture = ExtResource("1_h2yge")
@@ -51,3 +52,8 @@ shape = SubResource("CapsuleShape3D_h2yge")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CameraPivot" unique_id=1706632909]
 mesh = SubResource("CapsuleMesh_1bvp3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482531268]
+
+[node name="tof_data_hud" parent="CanvasLayer" unique_id=1596976094 instance=ExtResource("4_1bvp3")]
+mouse_filter = 2
